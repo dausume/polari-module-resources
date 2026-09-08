@@ -1,6 +1,6 @@
 """
 @cross-cutting
-@module resources.admission_advisor
+@module resources.custom.admission_advisor
 @tags @xc:bindings
 
 Admission advisor (res-4, the headline): a user adds a module and
@@ -35,8 +35,8 @@ specs and modules without profiles are named, not guessed
 
 import json
 
-from resources.node_resources import machine_resources_dict
-from resources.profile_analysis import declared_profile, find_profile
+from resources.custom.node_resources import machine_resources_dict
+from resources.custom.profile_analysis import declared_profile, find_profile
 
 #: 'tight' when any dimension of a set-feasibility check uses more
 #: than this fraction of the node's budget.
@@ -172,7 +172,7 @@ def assess_module_admission(manager, module_name, topology_name=''):
 
     # 1. data -> the storage tier, not a compute node
     if getattr(profile, 'character', '') == 'data':
-        from resources.profile_analysis import recommend_backend
+        from resources.custom.profile_analysis import recommend_backend
         rec = recommend_backend(profile)
         backend = getattr(profile, 'recommended_backend', '') \
             or rec['backend']

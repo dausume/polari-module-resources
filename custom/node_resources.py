@@ -1,6 +1,6 @@
 """
 @cross-cutting
-@module resources.node_resources
+@module resources.custom.node_resources
 @tags @xc:bindings
 
 Node resource inventory (res-1): every PolariNodeMachine carries the
@@ -28,7 +28,7 @@ budget probe doesn't carry.
 @consumers
   - resources.node_resources_api (/api/topology/resources*)
   - topology.topology_analysis.graph_payload (machine_dict fields)
-  - resources.selftest_node_resources
+  - resources.node_resources_selftest
 @see /OVERLAP_MAP.md
 """
 

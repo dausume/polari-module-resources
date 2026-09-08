@@ -1,6 +1,6 @@
 """
 @cross-cutting
-@module resources.profile_analysis
+@module resources.custom.profile_analysis
 @tags @xc:bindings
 
 res-2 analysis: classify what a module IS (compute / data /
@@ -17,7 +17,7 @@ Duck-typed against the manager so the selftest runs stdlib-only.
 
 @consumers
   - resources.profile_api / resources.profile_seed
-  - resources.admission_advisor (res-4)
+  - resources.custom.admission_advisor (res-4)
 @see /OVERLAP_MAP.md
 """
 
@@ -48,7 +48,7 @@ _IMPORT_RE = re.compile(
 def _framework_root():
     # mp-4: this module may live under modules/ — the framework root
     # is the directory that CONTAINS modules/, not modules/ itself.
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     if os.path.basename(root) == 'modules':
         root = os.path.dirname(root)
     return root

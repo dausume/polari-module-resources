@@ -1,7 +1,7 @@
 """
 Selftest for resources.profile_* (res-2).
 
-Run from polari-framework/:  python3 -m resources.selftest_profiles
+Run from polari-framework/:  python3 -m resources.profiles_selftest
 
 Stdlib-only, fake manager + synthetic module sources in a temp dir.
 Covers: classification (data / compute / balanced / engine-module /
@@ -18,7 +18,7 @@ import os
 import tempfile
 import types
 
-from resources.profile_analysis import (
+from resources.custom.profile_analysis import (
     classify_module, declared_profile, estimate_module_row_bytes,
     import_engine_profile, profile_dict, recommend_backend,
     scan_module_source,

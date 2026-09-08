@@ -1,7 +1,7 @@
 """
-Selftest for resources.profile_measure (res-3).
+Selftest for resources.custom.profile_measure (res-3).
 
-Run from polari-framework/:  python3 -m resources.selftest_measure
+Run from polari-framework/:  python3 -m resources.measure_selftest
 
 Stdlib-only, samplers mocked. Covers: speedup-curve derivation
 (linear / sublinear / flat — a flat curve keeps thread_ceiling at 1
@@ -14,7 +14,7 @@ values and are NAMED), and the no-profile refusal.
 
 import types
 
-from resources.profile_measure import (
+from resources.custom.profile_measure import (
     derive_speedup_curve, measure_subject, observed_data_footprint,
 )
 

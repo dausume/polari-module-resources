@@ -1,6 +1,6 @@
 """
 @cross-cutting
-@module resources.profile_measure
+@module resources.custom.profile_measure
 @tags @xc:bindings
 
 Empirical measurement (res-3) — the honest high-fidelity path,
@@ -25,7 +25,7 @@ Three measurable dimensions:
 
 @consumers
   - resources.profile_api (POST /api/resources/measure)
-  - resources.selftest_measure
+  - resources.measure_selftest
 @see /OVERLAP_MAP.md
 """
 
@@ -34,7 +34,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-from resources.profile_analysis import find_profile
+from resources.custom.profile_analysis import find_profile
 
 #: Thread counts probed for the speedup curve (capped at the host).
 _THREAD_STEPS = (1, 2, 4, 8)
@@ -105,7 +105,7 @@ def derive_speedup_curve(bench=default_benchmark, max_threads=8,
 def observed_data_footprint(manager, module_name, root=None):
     """Live rows of the module's data classes × the predictor's
     per-row bytes — an OBSERVED volume (labeled estimate×count)."""
-    from resources.profile_analysis import scan_module_source
+    from resources.custom.profile_analysis import scan_module_source
     try:
         from simulations.storage_predictor import estimate_row_bytes
     except Exception:
@@ -128,7 +128,7 @@ def observed_data_footprint(manager, module_name, root=None):
 
 def _fetch_process_block(url, fetch=None):
     """A worker's self-reported resident/peak RSS from /system-info."""
-    from resources.node_resources import _default_fetch
+    from resources.custom.node_resources import _default_fetch
     fetch = fetch or _default_fetch
     if not url.rstrip('/').endswith('/system-info'):
         url = url.rstrip('/') + '/system-info'

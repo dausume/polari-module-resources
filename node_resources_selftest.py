@@ -1,8 +1,8 @@
 """
-Selftest for resources.node_resources (res-1).
+Selftest for resources.custom.node_resources (res-1).
 
 Run from polari-framework/:
-  python3 -m resources.selftest_node_resources
+  python3 -m resources.node_resources_selftest
 
 Stdlib-only: a fake manager with a duck-typed hostSys and
 SimpleNamespace PolariNodeMachine rows — no DB, no falcon, no
@@ -17,7 +17,7 @@ inventory rollup, and graph_payload carrying the new fields.
 import copy
 import types
 
-from resources.node_resources import (
+from resources.custom.node_resources import (
     fetch_remote_specs, ingest_node_specs, inventory, local_node_specs,
     machine_resources_dict, parse_system_info, refresh_local_machine,
 )

@@ -1,7 +1,7 @@
 """
-Selftest for resources.admission_advisor (res-4).
+Selftest for resources.custom.admission_advisor (res-4).
 
-Run from polari-framework/:  python3 -m resources.selftest_admission
+Run from polari-framework/:  python3 -m resources.admission_selftest
 
 Stdlib-only, fake manager. Covers the four verdicts (route-to-storage
 with a named backend + reason; fits-as-is on the benefit-appropriate
@@ -15,7 +15,7 @@ suggestion, and cost-aware provider ranking.
 
 import types
 
-from resources.admission_advisor import (
+from resources.custom.admission_advisor import (
     assess_module_admission, assess_set_feasibility,
     efficiency_suggestions, node_allocation, rank_candidates_by_fit,
 )
